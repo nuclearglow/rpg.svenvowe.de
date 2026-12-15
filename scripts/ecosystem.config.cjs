@@ -8,6 +8,9 @@ module.exports = {
 			name: 'rpg.svenvowe.de',
 			cwd: '/home/deployer/deployments/rpg.svenvowe.de',
 			script: 'index.js',
+			interpreter: '/home/deployer/.local/share/fnm/aliases/default/bin/node',
+			// --no-warnings keeps Node deprecation messages out of the error log.
+			node_args: '--no-warnings',
 			exec_mode: 'fork',
 			instances: 1,
 			watch: false,
