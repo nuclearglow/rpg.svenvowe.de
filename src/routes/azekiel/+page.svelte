@@ -1,5 +1,6 @@
 <script lang="ts">
   import { browser } from '$app/environment';
+  import Video from '$lib/components/mdsvex/video.svelte';
   import { onDestroy, onMount } from 'svelte';
 
   let root: HTMLElement | null;
@@ -18,8 +19,7 @@
 </script>
 
 <div class="demon">
-  <img src="/icons/azekiel.png" alt="Azekiel" />
-
+  <Video src="/video/azekiel.mp4" />
   <p>Wer die Vergangenheit beherrscht, kontrolliert die Zukunft.</p>
 </div>
 
