@@ -5,7 +5,7 @@ const SETTLE_MS = 10_000;
 const USER_EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
 
 /**
- * Scrolls to the element of the location hash and holds it there while the layout of `container`
+ * Scrolls smoothly to the element of the location hash. Aims again while the layout of `container`
  * changes. The Markdown components set their ids after the mount, and lazy images above the target
  * move it when they load.
  *
@@ -19,7 +19,7 @@ export function scrollToHash(container: HTMLElement): () => void {
   }
 
   const align = () =>
-    document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+    document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
 
   const resize = new ResizeObserver(align);
   const mutation = new MutationObserver(align);
