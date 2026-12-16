@@ -27,6 +27,11 @@ export function normalizeText(s: string): string {
   return s.replace(/\s+/g, ' ').trim();
 }
 
+/** Escapes the characters that have a special meaning in a regular expression */
+export function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /** Returns a SHA-256 in hex format of s */
 export async function getHash(s: string) {
   const data = new TextEncoder().encode(JSON.stringify(s));

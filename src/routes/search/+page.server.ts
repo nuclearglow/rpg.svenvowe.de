@@ -1,6 +1,12 @@
 import { SEARCH_AREA_LENGTH } from '$lib/constants';
 import type { Post, SearchResponse, SearchResult, SearchResultMatch } from '$lib/types';
-import { getAllParagraphIndices, getHash, getParagraphIndices, normalizeText } from '$lib/utils';
+import {
+  escapeRegExp,
+  getAllParagraphIndices,
+  getHash,
+  getParagraphIndices,
+  normalizeText,
+} from '$lib/utils';
 import { redirect } from '@sveltejs/kit';
 
 export const prerender = false;
@@ -17,7 +23,7 @@ export const actions = {
       redirect(302, '/azekiel');
     }
 
-    const searchRegex = new RegExp(searchTerm, 'gis');
+    const searchRegex = new RegExp(escapeRegExp(searchTerm), 'gis');
 
     const response = await event.fetch('/api/posts');
     const posts: Post[] = await response.json();
