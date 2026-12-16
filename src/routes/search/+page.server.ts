@@ -1,6 +1,6 @@
 import { SEARCH_AREA_LENGTH } from '$lib/constants';
 import type { Post, SearchResponse, SearchResult, SearchResultMatch } from '$lib/types';
-import { getAllParagraphIndices, getHash, getParagraphIndices } from '$lib/utils';
+import { getAllParagraphIndices, getHash, getParagraphIndices, normalizeText } from '$lib/utils';
 import { redirect } from '@sveltejs/kit';
 
 export const prerender = false;
@@ -49,7 +49,7 @@ export const actions = {
                */
               const [start = 0, end = 0] = getParagraphIndices(paragraphs, matchArray.index);
 
-              const paragraph = post.content.substring(start, end).trim();
+              const paragraph = normalizeText(post.content.substring(start, end));
               const hash = await getHash(paragraph);
 
               /**

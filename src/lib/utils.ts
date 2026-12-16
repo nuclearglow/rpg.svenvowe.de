@@ -19,6 +19,14 @@ export function getSlug(path: string, extension: string): string {
   return path.split('/').at(-1)?.replace(ext, '') ?? '';
 }
 
+/**
+ * Collapses all whitespace. The server and the browser must hash the same paragraph text: the
+ * server text keeps the line breaks of the Markdown source, `innerText` does not.
+ */
+export function normalizeText(s: string): string {
+  return s.replace(/\s+/g, ' ').trim();
+}
+
 /** Returns a SHA-256 in hex format of s */
 export async function getHash(s: string) {
   const data = new TextEncoder().encode(JSON.stringify(s));
@@ -40,14 +48,22 @@ export async function getHash(s: string) {
  * - P,h2 and li are replaced by double newlines for the search method
  */
 export function stripTags(s: string): string {
-  return s
-    .replace(/<p.*?>/gi, '\n\n')
-    .replace(/<\/p>/gi, '\n\n')
-    .replace(/<h2.*?>/gi, '\n\n')
-    .replace(/<\/h2>/gi, '\n\n')
-    .replace(/<li.*?>/gi, '\n\n')
-    .replace(/<\/li>/gi, '\n\n')
-    .replace(/(<([^>]+)>)/gi, '');
+  return (
+    s
+      .replace(/<p.*?>/gi, '\n\n')
+      .replace(/<\/p>/gi, '\n\n')
+      .replace(/<h2.*?>/gi, '\n\n')
+      .replace(/<\/h2>/gi, '\n\n')
+      .replace(/<li.*?>/gi, '\n\n')
+      .replace(/<\/li>/gi, '\n\n')
+      .replace(/(<([^>]+)>)/gi, '')
+      /* Svelte escapes these characters. `&amp;` must be the last one. */
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&amp;/g, '&')
+  );
 }
 
 /** Returns an array of string indices where a double newline occurs */

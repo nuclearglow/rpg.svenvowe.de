@@ -1,33 +1,13 @@
 <script lang="ts">
   import PostSubTitle from '$lib/components/PostSubTitle.svelte';
-  import { SEARCH_RESULT_SCROLL_DELAY_MS, SEARCH_RESULT_SCROLL_OFFSET } from '$lib/constants.js';
+  import { scrollToHash } from '$lib/scroll';
   import { onMount } from 'svelte';
 
   let { data } = $props();
 
-  onMount(() => {
-    /**
-     * Vanilla JS manual anchor scrolling due to custom MdsVeX svelte component rendering that seems
-     * to be detached from svelte onload events
-     */
-    setTimeout(() => {
-      const id = window.location.hash.substring(1);
-      const element = document.getElementById(id);
-      const menuElement = document.getElementById('menu');
+  let article: HTMLElement;
 
-      if (id && element && menuElement) {
-        window.scrollTo({
-          behavior: 'smooth',
-          top: Math.max(
-            element.getBoundingClientRect().top -
-              menuElement.getBoundingClientRect().bottom -
-              SEARCH_RESULT_SCROLL_OFFSET,
-            0,
-          ),
-        });
-      }
-    }, SEARCH_RESULT_SCROLL_DELAY_MS);
-  });
+  onMount(() => scrollToHash(article));
 </script>
 
 <svelte:head>
@@ -37,7 +17,7 @@
   <meta property="og:title" content={data.meta.title} />
 </svelte:head>
 
-<article>
+<article bind:this={article}>
   <!-- Title -->
   <hgroup>
     <h1>{data.meta.title}</h1>
@@ -57,6 +37,11 @@
     max-inline-size: var(--size-content-4);
     margin-inline: auto;
     padding-bottom: var(--size-6);
+  }
+
+  /* The fixed menu must not cover the target of an anchor link. */
+  article :global([id]) {
+    scroll-margin-top: calc(var(--menu-height) + var(--size-5));
   }
 
   h1 {

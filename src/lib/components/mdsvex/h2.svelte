@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getHash, isHighlightedBySearchTerm } from '$lib/utils';
+  import { getHash, isHighlightedBySearchTerm, normalizeText } from '$lib/utils';
   import { onMount, type Snippet } from 'svelte';
 
   let { children }: { children?: Snippet } = $props();
@@ -9,7 +9,7 @@
   let isHighlighted = $state(false);
 
   onMount(async () => {
-    const text = data.innerText.trim();
+    const text = normalizeText(data.innerText);
 
     id = await getHash(text);
     isHighlighted = isHighlightedBySearchTerm(id, text);
