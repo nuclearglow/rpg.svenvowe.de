@@ -10,7 +10,7 @@ export async function load({ params }) {
       meta: post.metadata,
       xpHash: await getHash(post.metadata.title),
     };
-  } catch (e) {
-    throw error(404, `Could not find ${params.slug}`);
+  } catch {
+    error(404, `Could not find ${params.slug}`);
   }
 }

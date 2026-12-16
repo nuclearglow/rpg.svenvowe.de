@@ -1,4 +1,4 @@
-<script lang="ts" context="module">
+<script lang="ts" module>
   import h2 from '$lib/components/mdsvex/h2.svelte';
   import img from '$lib/components/mdsvex/img.svelte';
   import li from '$lib/components/mdsvex/li.svelte';
@@ -8,4 +8,10 @@
   export { h2, img, li, p };
 </script>
 
-<slot />
+<script lang="ts">
+  import type { Snippet } from 'svelte';
+
+  let { children }: { children?: Snippet } = $props();
+</script>
+
+{@render children?.()}

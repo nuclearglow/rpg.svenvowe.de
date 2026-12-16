@@ -10,6 +10,8 @@
 
   import '../styles/_reset.css';
   import '../styles/app.css';
+
+  let { children } = $props();
 </script>
 
 <Fireflies />
@@ -19,7 +21,7 @@
 
   <main>
     <Transition>
-      <slot />
+      {@render children()}
     </Transition>
   </main>
 

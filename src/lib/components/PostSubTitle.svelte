@@ -2,8 +2,7 @@
   import * as config from '$lib/config';
   import { formatDate } from '$lib/utils';
 
-  export let date: string;
-  export let hash: string;
+  let { date, hash }: { date: string; hash: string } = $props();
 </script>
 
 <div class="subtitle">

@@ -3,7 +3,7 @@
   import { SEARCH_RESULT_SCROLL_DELAY_MS, SEARCH_RESULT_SCROLL_OFFSET } from '$lib/constants.js';
   import { onMount } from 'svelte';
 
-  export let data;
+  let { data } = $props();
 
   onMount(() => {
     /**
@@ -48,7 +48,7 @@
 
   <!-- Post -->
   <div class="prose">
-    <svelte:component this={data.content} />
+    <data.content />
   </div>
 </article>
 

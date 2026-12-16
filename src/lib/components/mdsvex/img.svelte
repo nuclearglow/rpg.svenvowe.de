@@ -1,6 +1,5 @@
 <script lang="ts">
-  export let src: string;
-  export let alt: string;
+  let { src, alt }: { src: string; alt: string } = $props();
 </script>
 
 <!-- lazy loading images in the blog posts -->

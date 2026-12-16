@@ -1,10 +1,12 @@
 <script lang="ts">
   import { getHash, isHighlightedBySearchTerm } from '$lib/utils';
-  import { onMount } from 'svelte';
+  import { onMount, type Snippet } from 'svelte';
+
+  let { children }: { children?: Snippet } = $props();
 
   let data: HTMLLIElement;
-  let id: string;
-  let isHighlighted: boolean;
+  let id: string | undefined = $state();
+  let isHighlighted = $state(false);
 
   onMount(async () => {
     const text = data.innerText.trim();
@@ -14,4 +16,4 @@
   });
 </script>
 
-<li bind:this={data} {id} class:highlight={isHighlighted}><slot /></li>
+<li bind:this={data} {id} class:highlight={isHighlighted}>{@render children?.()}</li>

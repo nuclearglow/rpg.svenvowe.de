@@ -3,7 +3,8 @@
 
 @font-face {
   font-family: 'ChopinScript';
-  src: url('/fonts/ChopinScript.woff2') format('woff2'),
+  src:
+    url('/fonts/ChopinScript.woff2') format('woff2'),
     url('/fonts/ChopinScript.woff') format('woff');
   font-weight: 500;
   font-style: normal;
@@ -46,8 +47,8 @@ html {
   --border: var(--border-dark);
 
   --color-firefly: gold;
-  --text-shadow-fire: 0 -1px 4px #ffffff80, 0 -2px 10px #ffd70080, 0 -10px 20px #ff800080,
-    0 -18px 40px #ff000080;
+  --text-shadow-fire:
+    0 -1px 4px #ffffff80, 0 -2px 10px #ffd70080, 0 -10px 20px #ff800080, 0 -18px 40px #ff000080;
 }
 
 [color-scheme='dark'] {

@@ -1,13 +1,10 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import MenuItem from '$lib/components/MenuItem.svelte';
   import { menu } from '$lib/config';
-
-  let path: string;
-  $: path = $page?.url?.pathname ?? '';
 </script>
 
-<nav id="menu" class:no-shadow={path === '/search'}>
+<nav id="menu" class:no-shadow={page.url.pathname === '/search'}>
   {#each Object.entries(menu) as [category, menuItems]}
     <div class={category}>
       {#each menuItems as item}

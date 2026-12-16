@@ -4,23 +4,26 @@
   import type { SearchResult } from '$lib/types.js';
   import { formatDate } from '$lib/utils';
 
-  export let form;
+  let { form } = $props();
 
-  let searching = false;
+  let searching = $state(false);
 
-  let searchTerm: string;
-  $: searchTerm = form?.searchTerm ?? '';
+  /* Writable: the snapshot restores these two values. */
+  let searchTerm: string = $derived(form?.searchTerm ?? '');
+  let results: SearchResult[] = $derived(form?.results ?? []);
 
-  let expanded: boolean;
-  $: expanded = Boolean(searching || searchTerm.length);
-
-  let results: SearchResult[];
-  $: results = form?.results ?? [];
+  let expanded = $derived(Boolean(searching || searchTerm.length));
 
   /** Store search term and results in ephemeral cache it will survive local page navigation */
   export const snapshot = {
     capture: () => ({ results, searchTerm }),
-    restore: ({ searchTerm: storedSearchTerm, results: storedResults }) => {
+    restore: ({
+      searchTerm: storedSearchTerm,
+      results: storedResults,
+    }: {
+      searchTerm: string;
+      results: SearchResult[];
+    }) => {
       searchTerm = storedSearchTerm;
       results = storedResults;
     },
@@ -46,8 +49,8 @@
       type="text"
       name="search"
       value={searchTerm}
-      on:focus={() => (searching = true)}
-      on:blur={() => (searching = false)}
+      onfocus={() => (searching = true)}
+      onblur={() => (searching = false)}
     />
 
     <button type="submit">

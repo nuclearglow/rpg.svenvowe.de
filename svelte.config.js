@@ -1,7 +1,8 @@
 import adapter from '@sveltejs/adapter-node';
-import { vitePreprocess } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex, escapeSvelte } from 'mdsvex';
-import shiki from 'shiki';
+import { codeToHtml } from 'shiki';
+import { fileURLToPath } from 'node:url';
 
 /** Markdown Pre-Processor */
 /** @type {import('mdsvex').MdsvexOptions} */
@@ -10,15 +11,14 @@ const mdsvexOptions = {
   remarkPlugins: [],
   // syntax highlighting using [shiki](https://github.com/shikijs/shiki)
   highlight: {
-    highlighter: async (code, lang = 'text') => {
-      const highlighter = await shiki.getHighlighter({ theme: 'monokai' });
-      const html = escapeSvelte(highlighter.codeToHtml(code, { lang }));
+    highlighter: async (code, lang) => {
+      const html = escapeSvelte(await codeToHtml(code, { lang: lang || 'text', theme: 'monokai' }));
       return `{@html \`${html}\` }`;
     },
   },
   // provide custom Svelte components inside Markdown
   layout: {
-    _: './src/lib/components/mdsvex/mdsvex.svelte',
+    _: fileURLToPath(new URL('./src/lib/components/mdsvex/mdsvex.svelte', import.meta.url)),
   },
 };
 

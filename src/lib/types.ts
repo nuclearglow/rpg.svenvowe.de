@@ -1,14 +1,12 @@
+import type { Component } from 'svelte';
+
 /** Content */
 
 export type Categories = 'Abenteuerpunkte' | 'Chronik' | 'Lore';
 
 export type MarkdownFile = {
   metadata: Record<string, unknown>;
-  default: {
-    render: () => {
-      html: string;
-    };
-  };
+  default: Component;
 };
 
 export type Post = {

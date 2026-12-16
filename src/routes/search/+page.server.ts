@@ -14,7 +14,7 @@ export const actions = {
     if (!searchTerm) {
       return { success: true, results: [] };
     } else if (searchTerm?.toLowerCase() === 'azekiel') {
-      throw redirect(302, '/azekiel');
+      redirect(302, '/azekiel');
     }
 
     const searchRegex = new RegExp(searchTerm, 'gis');

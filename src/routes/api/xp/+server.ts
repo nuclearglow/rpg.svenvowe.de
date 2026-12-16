@@ -2,6 +2,7 @@ import { isMarkdownFile } from '$lib/guards';
 import type { TimelineEvent, XPEvent } from '$lib/types';
 import { stripTags } from '$lib/utils';
 import { json } from '@sveltejs/kit';
+import { render } from 'svelte/server';
 
 async function getXPEvents() {
   const paths = import.meta.glob('/src/xp/*.md', { eager: true });
@@ -13,9 +14,9 @@ async function getXPEvents() {
       }
 
       const metadata = file.metadata as Omit<XPEvent, 'slug' | 'content'>;
-      const contents = file.default.render();
+      const contents = render(file.default);
       const content: TimelineEvent['content'] =
-        stripTags(contents.html)
+        stripTags(contents.body)
           .split('\n\n')
           .map((content) => content.trim())
           .filter(Boolean) ?? [];

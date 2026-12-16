@@ -4,7 +4,7 @@
   import { formatDate } from '$lib/utils';
   import { onMount } from 'svelte';
 
-  export let data;
+  let { data } = $props();
 
   function isHighlighted(id: string) {
     return browser && !!window.location.hash && window.location.hash.slice(1) === id;

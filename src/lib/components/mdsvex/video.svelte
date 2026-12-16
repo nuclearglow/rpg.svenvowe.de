@@ -1,9 +1,10 @@
 <script lang="ts">
-  export let src: string;
-
-  export let loop = true;
-  export let autoplay = true;
-  export let muted = true;
+  let {
+    src,
+    loop = true,
+    autoplay = true,
+    muted = true,
+  }: { src: string; loop?: boolean; autoplay?: boolean; muted?: boolean } = $props();
 </script>
 
-<video {src} {loop} {autoplay} {muted} playsinline />
+<video {src} {loop} {autoplay} {muted} playsinline></video>

@@ -2,6 +2,7 @@ import { isMarkdownFile } from '$lib/guards';
 import type { Post } from '$lib/types';
 import { getHash, getSlug, stripTags } from '$lib/utils';
 import { json } from '@sveltejs/kit';
+import { render } from 'svelte/server';
 
 function getPosts() {
   const paths = import.meta.glob('/src/posts/*.md', { eager: true });
@@ -16,8 +17,8 @@ function getPosts() {
 
       const metadata = file.metadata as Omit<Post, 'slug'>;
 
-      const contents = file.default.render();
-      const content = stripTags(contents.html);
+      const contents = render(file.default);
+      const content = stripTags(contents.body);
 
       return { ...metadata, content, slug } satisfies Post;
     })

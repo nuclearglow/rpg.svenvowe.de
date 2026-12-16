@@ -2,7 +2,7 @@
   import PostSubTitle from '$lib/components/PostSubTitle.svelte';
   import * as config from '$lib/config';
 
-  export let data;
+  let { data } = $props();
 </script>
 
 <svelte:head>

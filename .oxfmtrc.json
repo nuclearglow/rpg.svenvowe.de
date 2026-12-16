@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": true,
+  "tabWidth": 2,
+  "useTabs": false,
+  "singleQuote": true,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "svelte": true,
+  "jsdoc": true,
+  "sortPackageJson": false,
+  "ignorePatterns": ["build/**", ".svelte-kit/**", "package/**", "CHANGELOG.md"]
+}

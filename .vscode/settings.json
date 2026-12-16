@@ -1,5 +1,6 @@
 {
-  "eslint.enable": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "oxc.enable": true,
   "typescript.tsdk": "node_modules/typescript/lib",
   "cSpell.ignorePaths": ["**/*.md"]
 }

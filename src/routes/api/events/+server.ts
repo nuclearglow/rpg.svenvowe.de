@@ -2,6 +2,7 @@ import { isMarkdownFile } from '$lib/guards';
 import type { TimelineEvent } from '$lib/types';
 import { getSlug, stripTags } from '$lib/utils';
 import { json } from '@sveltejs/kit';
+import { render } from 'svelte/server';
 
 async function getEvents() {
   const paths = import.meta.glob('/src/events/*.md', { eager: true });
@@ -16,9 +17,9 @@ async function getEvents() {
 
       const metadata = file.metadata as Omit<TimelineEvent, 'slug' | 'content'>;
 
-      const contents = file.default.render();
+      const contents = render(file.default);
       const content: TimelineEvent['content'] =
-        stripTags(contents.html)
+        stripTags(contents.body)
           .split('\n\n')
           .map((content) => content.trim())
           .filter(Boolean) ?? [];

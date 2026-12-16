@@ -1,16 +1,11 @@
 <script lang="ts">
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
-  let path: string;
-  $: path = $page.url.pathname;
+  let { icon, url, text, category }: { icon: string; url: string; text: string; category: string } =
+    $props();
 
-  export let icon: string;
-  export let url: string;
-  export let text: string;
-  export let category: string;
-
-  let active: boolean;
-  $: active = path === url || (url === '/' && path.startsWith('/post/'));
+  let path = $derived(page.url.pathname);
+  let active = $derived(path === url || (url === '/' && path.startsWith('/post/')));
 </script>
 
 <div class="menu-item category-{category}">
