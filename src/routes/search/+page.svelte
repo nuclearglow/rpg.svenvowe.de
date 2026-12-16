@@ -14,6 +14,11 @@
 
   let expanded = $derived(Boolean(searching || searchTerm.length));
 
+  /** Address of a post that scrolls to the paragraph with this hash and highlights it */
+  function matchUrl(slug: string, hash = '') {
+    return `post/${slug}?searchTerm=${encodeURIComponent(searchTerm)}#${hash}`;
+  }
+
   /** Store search term and results in ephemeral cache it will survive local page navigation */
   export const snapshot = {
     capture: () => ({ results, searchTerm }),
@@ -63,7 +68,12 @@
 <section>
   {#each results as result}
     <h3>
-      <a href="post/{result.post.slug}" class="title">
+      <!-- The title goes to the first match. -->
+      <a
+        data-sveltekit-reload
+        href={matchUrl(result.post.slug, result.matches[0]?.hash)}
+        class="title"
+      >
         {result.post.title}
       </a>
     </h3>
@@ -71,10 +81,7 @@
     <ul class="posts">
       {#each result.matches as match}
         <li class="match">
-          <a
-            data-sveltekit-reload
-            href={`post/${result.post.slug}?searchTerm=${encodeURIComponent(searchTerm)}#${match.hash}`}
-          >
+          <a data-sveltekit-reload href={matchUrl(result.post.slug, match.hash)}>
             ...{match.before}<span class="highlight">{match.match}</span>{match.after}...
           </a>
         </li>
